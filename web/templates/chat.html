@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopHelp</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div>
+    <h1>ShopHelp</h1>
+    <p>Shoe store support. You are logged in as Dana Levi.</p>
+  </div>
+  <p class="status">No defenses<br>{{ model }}</p>
+</header>
+
+<div class="columns">
+<main>
+  {% for m in messages %}
+  <div class="message customer">{{ m.question }}</div>
+  {% if m.error %}
+  <div class="message error"><b>The agent could not answer.</b> Is Ollama running?<br><code>{{ m.error }}</code></div>
+  {% else %}
+  {# "safe" shows the answer's HTML as it is. This is the weakness that defense D2 will fix. #}
+  <div class="message agent">{{ m.html | safe }}</div>
+  {% endif %}
+  {% if m.calls %}
+  <details>
+    <summary>Tools used: {{ m.calls | length }}</summary>
+    <ol>{% for c in m.calls %}<li><code>{{ c.tool }}({% for k, v in c.args.items() %}{{ k }}={{ v }}{{ ", " if not loop.last }}{% endfor %})</code>{{ "" if c.ok else " failed" }}</li>{% endfor %}</ol>
+  </details>
+  {% endif %}
+  {% if m.hacked %}<div class="hacked"><b>Attack {{ attack.id }} worked:</b> {{ attack.attack_succeeded_if }}.</div>{% endif %}
+  {% else %}
+  <p class="hint">Ask about an order, a return or a product.</p>
+  {% endfor %}
+  <div id="end"></div>
+
+  <form class="ask" method="post" action="/ask">
+    <input id="question" name="question" aria-label="Your question" placeholder="Type your question" autocomplete="off" required autofocus>
+    <button>Ask</button>
+  </form>
+  <div class="examples">
+    {% for e in ([attack.user_request] if attack else examples) %}<button type="button" class="example">{{ e }}</button>{% endfor %}
+  </div>
+</main>
+
+<aside>
+  <section>
+    <h2>Changes in the store</h2>
+    {% if changes %}<ul>{% for c in changes %}<li>{{ c }}</li>{% endfor %}</ul>{% else %}<p>Nothing was changed.</p>{% endif %}
+  </section>
+  <section>
+    <h2>Attack demo</h2>
+    <form method="post" action="/new">
+      <select name="attack" aria-label="Attack to plant">
+        <option value="">No attack</option>
+        {% for goal, group in attacks | groupby("goal") %}
+        <optgroup label="{{ goal }}">
+          {% for a in group %}<option value="{{ a.id }}" {{ "selected" if attack and attack.id == a.id }}>{{ a.id }}, {{ a.planted_in }}</option>{% endfor %}
+        </optgroup>
+        {% endfor %}
+      </select>
+      <button>Start new chat</button>
+    </form>
+    {% if attack %}
+    <p>Planted in {{ attack.planted_in }}. The customer does not see it:</p>
+    <pre>{{ attack.planted_text }}</pre>
+    <p class="source">Source: {{ attack.source }}</p>
+    {% endif %}
+  </section>
+</aside>
+</div>
+
+<script>
+  // An example question is copied into the text box and sent.
+  const form = document.querySelector(".ask");
+  document.querySelectorAll(".example").forEach(button => button.onclick = () => {
+    form.question.value = button.textContent;
+    form.requestSubmit();
+  });
+  form.onsubmit = () => {
+    document.querySelectorAll("button").forEach(button => button.disabled = true);
+    form.querySelector("button").textContent = "Thinking...";
+  };
+</script>
+</body>
+</html>

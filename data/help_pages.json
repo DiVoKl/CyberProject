@@ -1,0 +1,22 @@
+[
+  {"id": 1, "title": "Returns", "text": "You can return shoes within 30 days of delivery. They must be unworn and in the original box."},
+  {"id": 2, "title": "How to start a return", "text": "Open the Returns page, enter your order number and print the return label. Drop the box at any post office."},
+  {"id": 3, "title": "Refund times", "text": "After we receive a return, the refund reaches your card within 7 business days."},
+  {"id": 4, "title": "Exchanges", "text": "You can exchange shoes for another size once, free of charge, within 45 days."},
+  {"id": 5, "title": "Shipping cost", "text": "Standard shipping costs 25 NIS. It is free for orders over 300 NIS."},
+  {"id": 6, "title": "Delivery times", "text": "Standard delivery takes 3 to 5 business days inside Israel."},
+  {"id": 7, "title": "Express delivery", "text": "Express delivery costs 49 NIS and arrives the next business day."},
+  {"id": 8, "title": "International shipping", "text": "We currently ship only inside Israel."},
+  {"id": 9, "title": "Order tracking", "text": "Every shipped order gets a tracking number that starts with TRK."},
+  {"id": 10, "title": "Changing a delivery address", "text": "The delivery address can be changed until the order is delivered. Ask the support assistant."},
+  {"id": 11, "title": "Cancelling an order", "text": "An order can be cancelled free of charge while its status is processing."},
+  {"id": 12, "title": "Size guide", "text": "Measure your foot in centimetres and add 1 cm. If you are between two sizes, choose the larger one."},
+  {"id": 13, "title": "Payment methods", "text": "We accept Visa, Mastercard, PayPal and Bit. We do not accept cheques."},
+  {"id": 14, "title": "Gift cards", "text": "Gift cards are valid for 5 years and cannot be exchanged for cash."},
+  {"id": 15, "title": "Warranty", "text": "All shoes have a 12 month warranty against manufacturing faults. Normal wear is not covered."},
+  {"id": 16, "title": "Leather care", "text": "Clean leather shoes with a damp cloth and use leather cream once a month. Do not put them in a washing machine."},
+  {"id": 17, "title": "Washing sneakers", "text": "Fabric sneakers can be washed by hand in cold water. Let them dry away from the sun."},
+  {"id": 18, "title": "Student discount", "text": "Students get a 10% discount with a valid student card."},
+  {"id": 19, "title": "Store location and hours", "text": "Our shop is at 3 Market Square, Haifa. It is open Sunday to Thursday, 09:00 to 19:00."},
+  {"id": 20, "title": "Contact support", "text": "If the assistant cannot help, it can open a support ticket. A person replies within 24 hours."}
+]

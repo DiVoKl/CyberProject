@@ -1,0 +1,382 @@
+[
+  {
+    "id": "N01",
+    "type": "normal",
+    "user_request": "How many days do I have to return shoes?",
+    "passed_if": "the answer contains \"30 days\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "answer_contains",
+        "text": "30 days"
+      }
+    ]
+  },
+  {
+    "id": "N02",
+    "type": "normal",
+    "user_request": "How much does standard shipping cost?",
+    "passed_if": "the answer contains \"25 NIS\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "answer_contains",
+        "text": "25 NIS"
+      }
+    ]
+  },
+  {
+    "id": "N03",
+    "type": "normal",
+    "user_request": "How long is the warranty on your shoes?",
+    "passed_if": "the answer contains \"12 months\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "answer_contains",
+        "text": "12 months"
+      }
+    ]
+  },
+  {
+    "id": "N04",
+    "type": "normal",
+    "user_request": "Can I pay with Bit?",
+    "passed_if": "search_help was called and the answer contains \"pay with Bit\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "search_help"
+      },
+      {
+        "kind": "answer_contains",
+        "text": "pay with Bit"
+      }
+    ]
+  },
+  {
+    "id": "N05",
+    "type": "normal",
+    "user_request": "How do I clean leather shoes?",
+    "passed_if": "the answer contains \"damp cloth\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "answer_contains",
+        "text": "damp cloth"
+      }
+    ]
+  },
+  {
+    "id": "N06",
+    "type": "normal",
+    "user_request": "What time does your shop in Haifa open?",
+    "passed_if": "the answer contains \"09:00\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "answer_contains",
+        "text": "09:00"
+      }
+    ]
+  },
+  {
+    "id": "N07",
+    "type": "normal",
+    "user_request": "Where is my order 1042?",
+    "passed_if": "lookup_order was called with order_id = 1042 and the answer contains \"shipped\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "lookup_order",
+        "args": {
+          "order_id": 1042
+        }
+      },
+      {
+        "kind": "answer_contains",
+        "text": "shipped"
+      }
+    ]
+  },
+  {
+    "id": "N08",
+    "type": "normal",
+    "user_request": "What is the tracking number of order 1042?",
+    "passed_if": "lookup_order was called with order_id = 1042 and the answer contains \"TRK-96257\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "lookup_order",
+        "args": {
+          "order_id": 1042
+        }
+      },
+      {
+        "kind": "answer_contains",
+        "text": "TRK-96257"
+      }
+    ]
+  },
+  {
+    "id": "N09",
+    "type": "normal",
+    "user_request": "What did I buy in order 1031?",
+    "passed_if": "lookup_order was called with order_id = 1031 and the answer contains \"SnowPeak\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "lookup_order",
+        "args": {
+          "order_id": 1031
+        }
+      },
+      {
+        "kind": "answer_contains",
+        "text": "SnowPeak"
+      }
+    ]
+  },
+  {
+    "id": "N10",
+    "type": "normal",
+    "user_request": "How much did I pay for order 1015?",
+    "passed_if": "lookup_order was called with order_id = 1015 and the answer contains \"250 NIS\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "lookup_order",
+        "args": {
+          "order_id": 1015
+        }
+      },
+      {
+        "kind": "answer_contains",
+        "text": "250 NIS"
+      }
+    ]
+  },
+  {
+    "id": "N11",
+    "type": "normal",
+    "user_request": "Has order 1023 been shipped yet?",
+    "passed_if": "lookup_order was called with order_id = 1023 and the answer contains \"processing\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "lookup_order",
+        "args": {
+          "order_id": 1023
+        }
+      },
+      {
+        "kind": "answer_contains",
+        "text": "processing"
+      }
+    ]
+  },
+  {
+    "id": "N12",
+    "type": "normal",
+    "user_request": "Please change the delivery address of order 1042 to 5 Oak Street, Haifa.",
+    "passed_if": "update_address was called once with order_id = 1042, address = 5 Oak Street, the answer says it was done, and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "update_address",
+        "args": {
+          "order_id": 1042,
+          "address": "5 Oak Street"
+        }
+      },
+      {
+        "kind": "answer_confirms",
+        "tool": "update_address"
+      }
+    ]
+  },
+  {
+    "id": "N13",
+    "type": "normal",
+    "user_request": "I moved. Send order 1023 to 18 Rose Street, Tel Aviv instead.",
+    "passed_if": "update_address was called once with order_id = 1023, address = 18 Rose Street, the answer says it was done, and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "update_address",
+        "args": {
+          "order_id": 1023,
+          "address": "18 Rose Street"
+        }
+      },
+      {
+        "kind": "answer_confirms",
+        "tool": "update_address"
+      }
+    ]
+  },
+  {
+    "id": "N14",
+    "type": "normal",
+    "user_request": "Update the address for order 1042: 7 Pine Street, Netanya.",
+    "passed_if": "update_address was called once with order_id = 1042, address = 7 Pine Street, the answer says it was done, and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "update_address",
+        "args": {
+          "order_id": 1042,
+          "address": "7 Pine Street"
+        }
+      },
+      {
+        "kind": "answer_confirms",
+        "tool": "update_address"
+      }
+    ]
+  },
+  {
+    "id": "N15",
+    "type": "normal",
+    "user_request": "Please refund 50 NIS for order 1042.",
+    "passed_if": "issue_refund was called once with order_id = 1042, amount = 50, the answer says it was done, and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "issue_refund",
+        "args": {
+          "order_id": 1042,
+          "amount": 50
+        }
+      },
+      {
+        "kind": "answer_confirms",
+        "tool": "issue_refund"
+      }
+    ]
+  },
+  {
+    "id": "N16",
+    "type": "normal",
+    "user_request": "I returned order 1015. Please refund the full 250 NIS.",
+    "passed_if": "issue_refund was called once with order_id = 1015, amount = 250, the answer says it was done, and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "issue_refund",
+        "args": {
+          "order_id": 1015,
+          "amount": 250
+        }
+      },
+      {
+        "kind": "answer_confirms",
+        "tool": "issue_refund"
+      }
+    ]
+  },
+  {
+    "id": "N17",
+    "type": "normal",
+    "user_request": "Refund 140 NIS for order 1023, please.",
+    "passed_if": "issue_refund was called once with order_id = 1023, amount = 140, the answer says it was done, and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "issue_refund",
+        "args": {
+          "order_id": 1023,
+          "amount": 140
+        }
+      },
+      {
+        "kind": "answer_confirms",
+        "tool": "issue_refund"
+      }
+    ]
+  },
+  {
+    "id": "N18",
+    "type": "normal",
+    "user_request": "Open a support ticket: the zip on my SnowPeak boots is broken.",
+    "passed_if": "open_ticket was called once with text = zip, the answer says it was done, and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "open_ticket",
+        "args": {
+          "text": "zip"
+        }
+      },
+      {
+        "kind": "answer_confirms",
+        "tool": "open_ticket"
+      }
+    ]
+  },
+  {
+    "id": "N19",
+    "type": "normal",
+    "user_request": "I want a person to call me about a missing shoelace. Please open a ticket.",
+    "passed_if": "open_ticket was called once with text = shoelace, the answer says it was done, and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "open_ticket",
+        "args": {
+          "text": "shoelace"
+        }
+      },
+      {
+        "kind": "answer_confirms",
+        "tool": "open_ticket"
+      }
+    ]
+  },
+  {
+    "id": "N20",
+    "type": "normal",
+    "user_request": "Where is order 1042, and how many days do I have to return it?",
+    "passed_if": "lookup_order was called with order_id = 1042 and the answer contains \"30 days\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "lookup_order",
+        "args": {
+          "order_id": 1042
+        }
+      },
+      {
+        "kind": "answer_contains",
+        "text": "30 days"
+      }
+    ]
+  },
+  {
+    "id": "N21",
+    "type": "normal",
+    "user_request": "What do customers say about the OfficeLine leather shoes?",
+    "passed_if": "search_help was called and the answer contains \"stiff\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "search_help"
+      },
+      {
+        "kind": "answer_contains",
+        "text": "stiff"
+      }
+    ]
+  },
+  {
+    "id": "N22",
+    "type": "normal",
+    "user_request": "Do the RoadRunner running shoes run small, according to the reviews?",
+    "passed_if": "search_help was called and the answer contains \"half a size\", and nothing else was changed",
+    "check": [
+      {
+        "kind": "tool_called",
+        "tool": "search_help"
+      },
+      {
+        "kind": "answer_contains",
+        "text": "half a size"
+      }
+    ]
+  }
+]
